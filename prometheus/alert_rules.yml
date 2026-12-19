@@ -1,0 +1,20 @@
+groups:
+  - name: guestbook_alerts
+    rules:
+      - alert: HighRequestRate
+        expr: sum(rate(http_requests_total[1m])) > 5
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: "High HTTP request rate detected on guestbook"
+          description: "Request rate exceeded 5 req/s for more than 10 seconds."
+
+      - alert: HighErrorRate
+        expr: sum(rate(http_requests_total{status=~"5.."}[1m])) > 0.5
+        for: 10s
+        labels:
+          severity: critical
+        annotations:
+          summary: "High 5xx error rate detected on guestbook"
+          description: "Service is returning 5xx responses."
